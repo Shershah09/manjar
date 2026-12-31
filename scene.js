@@ -133,14 +133,14 @@ function createPolaroidTexture(canvasOrImg, title, dateLabel) {
   const imgW = w - pad * 2;
   const imgH = 388;
 
-  // Cover-fit image
+  // Cover-fit image with smart upper-center face-safe framing for tall portrait photos
   const srcW = canvasOrImg.width || canvasOrImg.naturalWidth || imgW;
   const srcH = canvasOrImg.height || canvasOrImg.naturalHeight || imgH;
   const scale = Math.max(imgW / srcW, imgH / srcH);
   const drawW = srcW * scale;
   const drawH = srcH * scale;
   const dx = pad + (imgW - drawW) / 2;
-  const dy = pad + (imgH - drawH) / 2;
+  const dy = pad + (drawH > imgH ? (imgH - drawH) * 0.24 : (imgH - drawH) / 2);
 
   ctx.save();
   ctx.beginPath();
@@ -1386,6 +1386,21 @@ export class LoveIslandScene {
     head.add(skull);
 
     this._createChibiFace(head, skinMat);
+
+    // Cute round pastel-pink glasses matching Manjar!
+    const glassesMat = new THREE.MeshStandardMaterial({
+      color: 0xffbfd3,
+      roughness: 0.25,
+      metalness: 0.15
+    });
+    for (const gx of [-0.145, 0.145]) {
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.016, 8, 22), glassesMat);
+      rim.position.set(gx, 0.0, -0.39);
+      head.add(rim);
+    }
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.018, 0.018), glassesMat);
+    bridge.position.set(0, 0.015, -0.39);
+    head.add(bridge);
 
     // Long flowing dark brown hair + cute pastel pink bow ribbon on back!
     const topHair = new THREE.Mesh(new THREE.SphereGeometry(0.39, 18, 16), hairMat);

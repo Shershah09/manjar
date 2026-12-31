@@ -684,11 +684,11 @@ body {
 
 .polaroid-frame img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  max-height: 54dvh;
+  object-fit: contain;
   display: block;
   border-radius: 4px;
-  background: #2d1f44;
+  background: #1b122e;
 }
 
 .polaroid-meta {
@@ -802,8 +802,9 @@ body {
 
 .gallery-card img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: 50% 24%;
   border-radius: 4px;
   display: block;
 }
