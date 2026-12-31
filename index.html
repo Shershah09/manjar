@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Our Little Island ❤️</title>
+  <meta name="description" content="A magical 3D twilight island made just for us — walk hand in hand, view our favorite memories, dance, ride the Ferris wheel, and launch fireworks." />
+  <meta name="theme-color" content="#141132" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Full-viewport 3D Canvas -->
+  <canvas id="island-canvas" aria-label="Interactive 3D romantic island"></canvas>
+
+  <!-- Subtle dreamy vignette -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-heart" aria-hidden="true">❤</div>
+    <p class="loading-title">Preparing our island…</p>
+    <p class="loading-sub">Lighting the lanterns &amp; hanging our memories</p>
+  </div>
+
+  <!-- HUD Layer -->
+  <div id="hud" class="hud">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="explore-wrap">
+        <button
+          id="explore-btn"
+          class="pill-glass explore-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="explore-menu"
+        >
+          <span>Explore the Island</span>
+          <span class="explore-plus" aria-hidden="true">+</span>
+        </button>
+
+        <nav id="explore-menu" class="explore-menu" aria-label="Island locations" hidden>
+          <p class="explore-caption">Little surprises, whenever you feel like it:</p>
+          <button type="button" class="explore-item" data-action="gallery">
+            <span class="explore-icon" aria-hidden="true">💖</span>
+            <span>Visit The Love Gallery</span>
+          </button>
+          <button type="button" class="explore-item" data-action="letter">
+            <span class="explore-icon" aria-hidden="true">💌</span>
+            <span>Read Your New Year Letter</span>
+          </button>
+          <button type="button" class="explore-item" data-action="bonfire">
+            <span class="explore-icon" aria-hidden="true">🔥</span>
+            <span>Enjoy the Bonfire &amp; Listen to the Song</span>
+          </button>
+          <button type="button" class="explore-item" data-action="cruise">
+            <span class="explore-icon" aria-hidden="true">🚢</span>
+            <span>Board the Cruise, Launch Fireworks</span>
+          </button>
+          <button type="button" class="explore-item" data-action="ferris">
+            <span class="explore-icon" aria-hidden="true">🎡</span>
+            <span>Ride the Ferris Wheel</span>
+          </button>
+          <button type="button" class="explore-item" data-action="dance">
+            <span class="explore-icon" aria-hidden="true">💃</span>
+            <span>Dance Under the Lights</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="top-right-actions">
+        <button id="gallery-quick-btn" class="pill-pink quick-gallery-btn" type="button" aria-label="Open our memories">
+          <span>Our Photos</span>
+          <span aria-hidden="true">💗</span>
+        </button>
+        <button id="music-btn" class="icon-glass music-btn" type="button" aria-pressed="false" aria-label="Toggle music">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Glowing Welcome Banner -->
+    <div id="welcome-banner" class="welcome-banner">
+      <div class="banner-flourish top" aria-hidden="true">
+        <span></span><i>❤</i><span></span>
+      </div>
+      <div class="banner-card">
+        <p id="welcome-prefix" class="welcome-prefix">Welcome</p>
+        <h1 id="couple-names" class="couple-names">My Love &amp; Yours</h1>
+      </div>
+      <div class="banner-flourish bottom" aria-hidden="true">
+        <span></span><i>♡</i><span></span>
+      </div>
+    </div>
+
+    <!-- Floating Romantic Story Toast -->
+    <div id="story-toast" class="story-toast" role="status" aria-live="polite"></div>
+
+    <!-- Subtle Roaming Hint -->
+    <div id="roam-hint" class="roam-hint">Drag joystick or use WASD · Drag sky to look around · Tap glowing photos</div>
+
+    <!-- Bottom Controls -->
+    <div class="bottom-controls">
+      <!-- Contextual Zone Action Pill -->
+      <div id="context-action-wrap" class="context-action-wrap" hidden>
+        <span id="context-label" class="context-zone-label">HEART OF LIGHTS</span>
+        <button id="context-btn" class="context-btn" type="button">Hug in the heart</button>
+      </div>
+
+      <div class="controls-row">
+        <!-- Virtual Analog Joystick -->
+        <div id="joystick" class="joystick" role="application" aria-label="Move couple joystick">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+
+        <!-- 2x2 Action Buttons -->
+        <div class="action-grid" role="group" aria-label="Couple actions">
+          <button id="btn-hug" class="action-pill" type="button" data-pose="hug">Hug</button>
+          <button id="btn-dance" class="action-pill" type="button" data-pose="dance">Dance</button>
+          <button id="btn-sit" class="action-pill" type="button" data-pose="sit">Sit</button>
+          <button id="btn-run" class="action-pill" type="button" data-toggle="run">Run</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Memory Lightbox Dialog -->
+  <dialog id="photo-dialog" class="glass-dialog photo-dialog" aria-labelledby="photo-dialog-title">
+    <button class="dialog-close" type="button" data-close-dialog="photo-dialog" aria-label="Close photo">✕</button>
+    <div class="polaroid-modal">
+      <div class="polaroid-frame">
+        <img id="photo-dialog-img" src="" alt="" />
+      </div>
+      <div class="polaroid-meta">
+        <p id="photo-dialog-date" class="memory-date"></p>
+        <h2 id="photo-dialog-title" class="memory-title"></h2>
+        <p id="photo-dialog-caption" class="memory-caption"></p>
+      </div>
+      <div class="photo-nav">
+        <button id="photo-prev" class="nav-pill" type="button">← Previous</button>
+        <span id="photo-counter" class="photo-counter">1 / 8</span>
+        <button id="photo-next" class="nav-pill" type="button">Next →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Full Love Gallery Dialog -->
+  <dialog id="gallery-dialog" class="glass-dialog gallery-dialog" aria-labelledby="gallery-dialog-title">
+    <button class="dialog-close" type="button" data-close-dialog="gallery-dialog" aria-label="Close gallery">✕</button>
+    <div class="gallery-header">
+      <p class="memory-date">OUR MOMENTS TOGETHER</p>
+      <h2 id="gallery-dialog-title" class="dialog-heading">The Love Gallery ❤️</h2>
+      <p class="gallery-sub">Tap any polaroid to view closely, or walk along the boardwalk to see them glowing in 3D!</p>
+    </div>
+    <div id="gallery-grid" class="gallery-grid"></div>
+    <div class="gallery-footer">
+      <button id="walk-to-gallery-btn" class="context-btn" type="button">Walk to Gallery on Island</button>
+    </div>
+  </dialog>
+
+  <!-- Love Letter Dialog -->
+  <dialog id="letter-dialog" class="glass-dialog letter-dialog" aria-labelledby="letter-title">
+    <button class="dialog-close" type="button" data-close-dialog="letter-dialog" aria-label="Close letter">✕</button>
+    <article class="letter-paper">
+      <div class="letter-seal" aria-hidden="true">❤</div>
+      <p id="letter-badge" class="letter-badge">A Note For You</p>
+      <h2 id="letter-title" class="letter-title">Happy New Year, My Love ❤️</h2>
+      <p id="letter-date" class="letter-date"></p>
+      <p id="letter-greeting" class="letter-greeting"></p>
+      <div id="letter-body" class="letter-body"></div>
+      <div class="letter-sign">
+        <p id="letter-signoff"></p>
+        <p id="letter-signature" class="letter-signature"></p>
+      </div>
+    </article>
+  </dialog>
+
+  <script src="./config.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
